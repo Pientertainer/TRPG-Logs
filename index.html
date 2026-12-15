@@ -274,26 +274,26 @@
 
 <script>
 const TERMS = [
+   {id:'sp', name:'春休み',   months:'2月〜3月', ms:[2,3],  kanji:'芽', c:'#7BAF1E', bg:'#F4F9E8', soft:'#DDEDBA', ink:'#26380A', on:'#ffffff', c2:'#557A12'},
   {id:'t1', name:'第1ターム', months:'4月〜5月', ms:[4,5],  kanji:'桜', c:'#F2668B', bg:'#FFF1F5', soft:'#FFD6E2', ink:'#4A1D2C', on:'#ffffff', c2:'#C93A63'},
   {id:'t2', name:'第2ターム', months:'6月〜7月', ms:[6,7],  kanji:'雨', c:'#2F9BD8', bg:'#EEF7FD', soft:'#CBE7F8', ink:'#11324A', on:'#ffffff', c2:'#1A70A3'},
   {id:'su', name:'夏休み',   months:'8月〜9月', ms:[8,9],  kanji:'夏', c:'#FFB020', bg:'#FFF8E6', soft:'#FFE4A0', ink:'#4A2F00', on:'#3B2500', c2:'#A86A00'},
   {id:'t3', name:'第3ターム', months:'10月〜11月', ms:[10,11], kanji:'紅', c:'#E0532B', bg:'#FFF1EA', soft:'#FCD3C2', ink:'#4A1A0B', on:'#ffffff', c2:'#B33A17'},
   {id:'t4', name:'第4ターム', months:'12月〜1月', ms:[12,1], kanji:'雪', c:'#1E8A6E', bg:'#ECF7F3', soft:'#C4E8DB', ink:'#0E3529', on:'#ffffff', c2:'#146650'},
-  {id:'sp', name:'春休み',   months:'2月〜3月', ms:[2,3],  kanji:'芽', c:'#7BAF1E', bg:'#F4F9E8', soft:'#DDEDBA', ink:'#26380A', on:'#ffffff', c2:'#557A12'},
 ];
 const SYSTEMS = ['CoC 6版','CoC 7版','シノビガミ','インセイン','ネクロニカ','エモクロア','マーダーミステリー'];
-const MEMBERS = ['ハル','ソラ','ユズ','リク','ミナト','ツムギ','カナ','レイ','ヒナ','アオ','シュウ','ミオ','タク','ノア','イブキ'];
-const YEARS = [2025, 2026, 2027];
+const MEMBERS = ['Pienterrr','ハル','ソラ','ユズ','リク','ミナト','ツムギ','カナ','レイ','ヒナ','アオ','シュウ','ミオ','タク','ノア','イブキ'];
+const YEARS = [2023, 2024, 2025, 2026, 2027];
 let FY = 2026;
 const yearOf = m => m < 4 ? FY+1 : FY;
 
 // 作成した探索者（仮データ）と継続可能な探索者（任意登録）
-const CREATED = {ハル:6,ソラ:5,ユズ:7,リク:4,ミナト:3,ツムギ:2,カナ:3,レイ:4,ヒナ:2,アオ:2,シュウ:3,ミオ:2,タク:3,ノア:1,イブキ:2};
+const CREATED = {Pienterrr:7,ハル:6,ソラ:5,ユズ:7,リク:4,ミナト:3,ツムギ:2,カナ:3,レイ:4,ヒナ:2,アオ:2,シュウ:3,ミオ:2,タク:3,ノア:1,イブキ:2};
 const CONT = {ハル:['朝倉 栞','久遠 湊'], ソラ:['白瀬 蓮'], ユズ:[]};
 
 // シナリオタブ：シナリオ名・システム・KP名のみ（登録した年月は自動）
 const SCN = [
-  {title:'霧笛の鳴る灯台', sys:'CoC 6版', kp:'ミナト', y:2026, m:4},
+  {title:'happy', sys:'CoC 6版', kp:'Pienterrr', y:2026, m:4},
   {title:'はじめての探索', sys:'CoC 7版', kp:'ツムギ', y:2026, m:4},
   {title:'深海図書館', sys:'CoC 6版', kp:'ユズ', y:2026, m:5},
   {title:'檸檬色の葬列', sys:'インセイン', kp:'ツムギ', y:2026, m:6},
@@ -310,13 +310,13 @@ const SCN = [
 
 // 記録タブ：シナリオ名・日付（複数日は完結日）・システム・KP・メンバー・メモ・画像・エンド・ロスト探索者
 const S = [
-  {y:2025,m:5,d:17,title:'霧笛の鳴る灯台',sys:'CoC 6版',kp:'ソラ',mem:['ハル','ユズ','ミナト'],end:'灯台の灯がともるエンド',lost:[],memo:'去年の新歓卓。'},
+  {y:2025,m:5,d:17,title:'happy',sys:'CoC 6版',kp:'Pienterrr',mem:['ハル','ユズ','ミナト'],end:'とんでもないバッド',lost:[],memo:'去年の新歓卓。'},
   {y:2025,m:8,d:21,days:3,title:'終電のあとの駅',sys:'CoC 7版',kp:'ユズ',mem:['ハル','ソラ','リク','ツムギ'],end:'終点エンド',lost:[{m:'リク',n:'灰原 樹'}],memo:'夏合宿で3日がかり。'},
   {y:2025,m:11,d:2,title:'忍びの里、月下の密約',sys:'シノビガミ',kp:'リク',mem:['ハル','ソラ','ユズ','ミナト','ツムギ'],end:'',lost:[],memo:'学祭卓。'},
   {y:2026,m:2,d:14,title:'檸檬色の葬列',sys:'インセイン',kp:'ハル',mem:['ソラ','ユズ'],end:'',lost:[{m:'ソラ',n:'朽木 透真'}],memo:''},
-  {y:2026,m:4,d:12,title:'はじめての探索',sys:'CoC 7版',kp:'ツムギ',mem:['カナ','レイ','ヒナ','アオ','シュウ','ミオ','タク','ノア','イブキ','ハル','ソラ','ユズ','リク','ミナト','ツムギ'],end:'全員生還',lost:[],memo:'新歓。15人で大部屋を借りて同時進行。'},
+  {y:2026,m:4,d:12,title:'Pienterrr部活入るってよ',sys:'CoC 7版',kp:'Pienterrr',mem:['カナ','レイ','ヒナ','アオ','シュウ','ミオ','タク','ノア','イブキ','ハル','ソラ','ユズ','リク','ミナト','ツムギ'],end:'全員生還',lost:[],memo:'新歓。15人で大部屋を借りて同時進行。'},
   {y:2026,m:4,d:18,title:'霧笛の鳴る灯台',sys:'CoC 6版',kp:'ミナト',mem:['ハル','ソラ','ユズ'],end:'灯台の灯がともるエンド',lost:[],memo:'新学期一発目。灯台の階段で全員ダイス大失敗して笑った。',img:'./img/akari.png'},
-  {y:2026,m:5,d:9,title:'霧笛の鳴る灯台',sys:'CoC 6版',kp:'ミナト',mem:['カナ','ヒナ','タク','ノア'],end:'霧に還るエンド',lost:[{m:'タク',n:'鳴海 航'}],memo:'新入生卓。'},
+  {y:2026,m:5,d:9,title:'Pienterrr部活入るってよ',sys:'CoC 7版',kp:'Pienterrr',mem:['カナ','ヒナ','タク','ノア'],end:'退学エンド',lost:[{m:'タク',n:'鳴海 航'}],memo:'面白いエンドだった。'},
   {y:2026,m:5,d:31,days:2,title:'深海図書館',sys:'CoC 6版',kp:'ユズ',mem:['ハル','リク','ソラ'],end:'帰還',lost:[],memo:'2週にわたって完結。',img:'./img/ren.png'},
   {y:2026,m:6,d:21,title:'檸檬色の葬列',sys:'インセイン',kp:'ツムギ',mem:['ソラ','ユズ','リク','ハル'],end:'',lost:[],memo:'秘密の開示が全部噛み合った神卓。'},
   {y:2026,m:7,d:5,title:'放課後の怪談研究会',sys:'エモクロア',kp:'ツムギ',mem:['ユズ','ハル','ミナト'],end:'共鳴エンド',lost:[],memo:''},
@@ -386,7 +386,7 @@ function card(s){
   return `<button class="card" data-s="${s.idx}">
     <div class="date round"><b>${s.d}</b><span>${s.days>1?'完結':WEEK[dt.getDay()]}</span></div>
     <div class="body">
-      <div class="sys">${esc(s.sys)}${n>1?`<span class="tag n">${n}回目</span>`:''}${s.days>1?`<span class="tag">${s.days}日間</span>`:''}</div>
+      <div class="sys">${esc(s.sys)}${n>1?`<span class="tag n">${n}卓目</span>`:''}${s.days>1?`<span class="tag">${s.days}日間</span>`:''}</div>
       <div class="title-row"><div class="title round">${esc(s.title)}</div>${s.img?`<span class="thumb" style="background-image:url('${s.img}')" aria-hidden="true"></span>`:''}</div>
       <div class="kp"><b class="round">KP</b>${esc(s.kp)}<em>${s.mem.length}人</em></div>
       <div class="mem" aria-label="回ったメンバー">${chips}</div>
@@ -513,7 +513,7 @@ function openSession(i){
   const s=S[i], n=runNo(s);
   const lostSet = new Set(s.lost.map(l=>l.m));
   openSheet(`
-    <div class="sub">${s.y}年${s.m}月${s.d}日${s.days>1?`（${s.days}日間で完結）`:''}・${esc(s.sys)}${n>1?`・${n}回目`:''}</div>
+    <div class="sub">${s.y}年${s.m}月${s.d}日${s.days>1?`（${s.days}日間で完結）`:''}・${esc(s.sys)}${n>1?`・${n}卓目`:''}</div>
     <h3 class="sh-title round" id="sheetTitle">${esc(s.title)}</h3>
     ${s.img?`<img class="photo" src="${s.img}" alt="${esc(s.title)}の添付画像">`:''}
     <div class="kp"><b class="round">KP</b>${esc(s.kp)}<em>${s.mem.length}人</em></div>
