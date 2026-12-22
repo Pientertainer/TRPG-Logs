@@ -7,19 +7,20 @@
 	"name": "trpglogs",
 	"main": "worker/index.ts",
 	"compatibility_date": "2026-12-08",
-	"assets": {
-		"not_found_handling": "single-page-application"
-	},
+	// "assets": {
+	// 	"not_found_handling": "single-page-application"
+	// },
 	"observability": {
 		"enabled": true
 	},
 	"upload_source_maps": true,
 	"d1_databases": [
 		{
-			"binding": "trpglogs_db",
+			"binding": "DB",
 			"database_name": "trpglogs-db",
 			"database_id": "b0ea22db-2b10-4f0e-a990-c2a56a8ae634",
-			"remote": true
+			"migrations_pattern": "drizzle/*/migration.sql",
+			"migrations_dir": "drizzle"
 		}
 	]
 	/**
