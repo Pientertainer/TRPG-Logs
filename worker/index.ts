@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { drizzle, type DrizzleD1Database } from 'drizzle-orm/d1'
 
-import { members } from '../src/db/schema.ts'
+import { members } from './db/schema.ts'
 
 type HonoEnv = {
   Bindings: Env
