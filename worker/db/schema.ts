@@ -5,8 +5,7 @@ import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core';
 export const members = sqliteTable('members', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   name: text('name').notNull(),
-  isUser: integer('is_user', { mode: 'boolean' }).notNull().default(false),
-  pinCode: text('pin_code'),
+  pinCode: text('pin_code').notNull().unique(),
   createdAt: text('created_at').default(sql`(CURRENT_TIMESTAMP)`),
 });
 

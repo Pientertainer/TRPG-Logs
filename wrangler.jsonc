@@ -19,8 +19,8 @@
 			"binding": "DB",
 			"database_name": "trpglogs-db",
 			"database_id": "b0ea22db-2b10-4f0e-a990-c2a56a8ae634",
-			"migrations_pattern": "drizzle/*/migration.sql",
-			"migrations_dir": "drizzle"
+			"migrations_pattern": "worker/db/drizzle/*/migration.sql",
+			"migrations_dir": "worker/db/drizzle"
 		}
 	]
 	/**
